@@ -1,4 +1,5 @@
 using ITKamianets.Engine.Shell;
+using Temnorid.Shell;
 using UnityEngine;
 
 namespace Temnorid.Master
@@ -18,7 +19,7 @@ namespace Temnorid.Master
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 		static void Configure()
 		{
-			ShellConfig.Current = new ShellConfig
+			ShellConfig.Current = TemnoridShell.Configure(new ShellConfig
 			{
 				Title = "Temnorid Master",
 				Tagline = "Seven trades, twelve orders, one shared workshop",
@@ -37,7 +38,7 @@ namespace Temnorid.Master
 				{
 					new ShellPlace("village", Loc.T("village.tab"), "С"),
 				},
-			};
+			});
 		}
 	}
 }
